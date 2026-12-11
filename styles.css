@@ -3,6 +3,58 @@
    Palette: #014976 navy · #FBAE42 amber · #F4F3EF cream
    ============================================================ */
 
+/* ---------- Local Arabic fonts ---------- */
+
+@font-face {
+  font-family: "Arslan Wessam";
+  src: url("assets/fonts/ArslanWessam-B.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alexandria";
+  src: url("assets/fonts/Alexandria-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alexandria";
+  src: url("assets/fonts/Alexandria-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alexandria";
+  src: url("assets/fonts/Alexandria-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alexandria";
+  src: url("assets/fonts/Alexandria-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alexandria";
+  src: url("assets/fonts/Alexandria-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alexandria";
+  src: url("assets/fonts/Alexandria-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --navy: #014976;
   --navy-mid: #013A5E;
@@ -17,8 +69,8 @@
   --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-  --font-display: "Lalezar", "Tajawal", "Segoe UI", Tahoma, sans-serif;
-  --font-body: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Arslan Wessam", "Alexandria", "Segoe UI", Tahoma, sans-serif;
+  --font-body: "Alexandria", "Segoe UI", Tahoma, sans-serif;
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -34,6 +86,7 @@ body { margin: 0; padding: 0; }
 
 html {
   background: var(--navy-deeper);
+  overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -256,6 +309,7 @@ img { max-width: 100%; }
   transition: opacity 0.6s var(--ease-soft);
 }
 .stage.is-lit .intro { opacity: 1; }
+.stage.is-message .intro { opacity: 0; }
 
 .intro-line {
   position: absolute;
@@ -551,112 +605,187 @@ img { max-width: 100%; }
   to { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 
-/* ---------- Act 4: message card ---------- */
+/* ---------- Act 4: full-screen thank-you scene ---------- */
 
 .message {
   position: fixed;
   inset: 0;
   z-index: 9;
-  display: grid;
-  place-items: center;
-  padding: clamp(16px, 4vw, 40px);
-  padding-bottom: calc(clamp(168px, 21vh, 194px) + var(--safe-bottom));
+  overflow-anchor: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  padding: clamp(18px, 4.5vh, 52px) clamp(18px, 5vw, 56px)
+           calc(clamp(20px, 4vh, 44px) + var(--safe-bottom));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.7s var(--ease-soft), visibility 0s linear 0.7s;
+  background: radial-gradient(115% 70% at 50% 42%, rgba(1, 42, 69, 0.35) 0%, rgba(1, 26, 44, 0.18) 52%, transparent 80%);
+  transition: opacity 0.85s var(--ease-soft), visibility 0s linear 0.85s;
 }
 .stage.is-message .message {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: opacity 0.9s var(--ease-soft), visibility 0s;
+  transition: opacity 1s var(--ease-soft), visibility 0s;
 }
 
 .card {
   position: relative;
   display: flex;
+  flex: 0 0 auto;
+  overflow-anchor: none;
   flex-direction: column;
-  width: min(700px, 100%);
-  max-height: min(76svh, 660px);
-  overflow: hidden;
-  border-radius: 26px;
-  border: 1px solid rgba(251, 174, 66, 0.26);
-  background:
-    linear-gradient(155deg, rgba(6, 58, 92, 0.92) 0%, rgba(1, 42, 69, 0.94) 48%, rgba(1, 26, 44, 0.96) 100%);
-  box-shadow:
-    0 40px 90px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(244, 243, 239, 0.04) inset,
-    0 0 90px rgba(251, 174, 66, 0.10);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  transform: translate3d(0, 34px, 0) scale(0.975);
+  width: min(960px, 100%);
+  min-height: 0;
+  margin-block: auto;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transform: translate3d(0, 22px, 0);
   opacity: 0;
-  transition: transform 1s var(--ease-out) 0.25s, opacity 0.8s var(--ease-soft) 0.25s;
+  transition: transform 1s var(--ease-out) 0.15s, opacity 0.9s var(--ease-soft) 0.15s;
 }
-.stage.is-message .card { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+.stage.is-message .card { transform: translate3d(0, 0, 0); opacity: 1; }
+
+.scene-halo {
+  position: absolute;
+  inset: -8% -10% 4%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 42% at 50% 30%, rgba(251, 174, 66, 0.14), transparent 72%),
+    radial-gradient(66% 52% at 50% 76%, rgba(8, 120, 173, 0.14), transparent 74%);
+  filter: blur(26px);
+}
 
 .card-scroll {
   position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: clamp(24px, 4.6vw, 46px) clamp(22px, 4.6vw, 46px) clamp(6px, 1.4vh, 12px);
-  scrollbar-width: thin;
-  scrollbar-color: rgba(251, 174, 66, 0.4) transparent;
+  z-index: 1;
+  flex: 0 0 auto;
+  min-height: auto;
+  overflow: visible;
+  padding: 0;
 }
-.card-scroll::-webkit-scrollbar { width: 6px; }
-.card-scroll::-webkit-scrollbar-thumb { background: rgba(251, 174, 66, 0.35); border-radius: 99px; }
-.card-scroll::-webkit-scrollbar-track { background: transparent; }
 
 .card-foot {
   position: relative;
+  z-index: 1;
   flex: 0 0 auto;
-  padding: 12px clamp(22px, 4.6vw, 46px) clamp(18px, 3vw, 30px);
-  background: linear-gradient(to top, rgba(1, 32, 53, 0.98) 32%, rgba(1, 32, 53, 0.9) 68%, rgba(1, 34, 56, 0));
+  padding: clamp(20px, 3.5vh, 34px) 0 0;
+  background: none;
 }
-.card-foot::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  top: -1px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(251, 174, 66, 0.18), transparent);
-}
+.card-foot::before { display: none; }
 
 .card:focus { outline: none; }
-.card:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+.card:focus-visible { outline: 2px solid var(--amber); outline-offset: 6px; }
 
-.card::before {
+.card::before,
+.card-corner { display: none; }
+
+/* --- Scene typography --- */
+
+.scene-head { text-align: center; margin-bottom: clamp(22px, 4vh, 42px); }
+
+.scene-kicker {
+  margin: 0 0 clamp(4px, 1vh, 10px);
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.9vw, 1.55rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--amber);
+}
+.scene-kicker::after {
   content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: 0;
-  width: 58%;
+  display: block;
+  width: 48px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(251, 174, 66, 0.8));
-  pointer-events: none;
+  margin: 10px auto 0;
+  background: linear-gradient(90deg, transparent, var(--amber), transparent);
 }
 
-.card-corner {
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  border: 1px solid rgba(251, 174, 66, 0.55);
-  pointer-events: none;
+.scene-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9.5vw, 6rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--cream);
+  text-shadow: 0 0 48px rgba(251, 174, 66, 0.26), 0 16px 40px rgba(0, 0, 0, 0.34);
 }
-.card-corner.tl { top: 14px; inset-inline-start: 14px; border-inline-end: 0; border-bottom: 0; border-start-start-radius: 4px; }
-.card-corner.tr { top: 14px; inset-inline-end: 14px; border-inline-start: 0; border-bottom: 0; border-start-end-radius: 4px; }
-.card-corner.bl { bottom: 14px; inset-inline-start: 14px; border-inline-end: 0; border-top: 0; border-end-start-radius: 4px; }
-.card-corner.br { bottom: 14px; inset-inline-end: 14px; border-inline-start: 0; border-top: 0; border-end-end-radius: 4px; }
+.scene-name:focus { outline: none; }
+.scene-name:focus-visible { outline: 2px solid var(--amber); outline-offset: 8px; border-radius: 4px; }
 
+.scene-title {
+  max-width: 26ch;
+  margin: clamp(8px, 1.6vh, 16px) auto 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 3.8vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: rgba(244, 243, 239, 0.92);
+}
+.honor-highlight { color: var(--amber); }
+.title-star {
+  display: inline-block;
+  margin-inline-start: 6px;
+  color: var(--amber);
+  font-size: 0.7em;
+  vertical-align: 0.1em;
+  text-shadow: 0 0 22px rgba(251, 174, 66, 0.7);
+  animation: starSpin 9s linear infinite;
+}
+@keyframes starSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* --- Comfortable reading column --- */
+
+.scene-copy { max-width: 780px; margin-inline: auto; }
+
+.scene-copy p {
+  margin: 0 0 clamp(16px, 3vh, 30px);
+  font-size: clamp(1.05rem, 2.55vw, 1.32rem);
+  font-weight: 400;
+  line-height: 2.05;
+  color: rgba(244, 243, 239, 0.92);
+}
+.scene-copy p.lead {
+  font-size: clamp(1.16rem, 2.85vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.95;
+  color: var(--cream);
+}
+.scene-copy strong { color: var(--amber-bright); font-weight: 700; }
+
+.scene-sign {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(6px, 2vh, 20px);
+  text-align: center;
+}
+.scene-rule {
+  width: min(180px, 40%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(251, 174, 66, 0.55), transparent);
+}
 .eyebrow {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 9px;
-  margin: 0 0 clamp(12px, 2.4vh, 22px);
-  font-size: clamp(0.72rem, 1.9vw, 0.86rem);
+  margin: 0;
+  font-size: clamp(0.8rem, 2vw, 0.95rem);
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--amber);
@@ -674,47 +803,26 @@ img { max-width: 100%; }
   50% { box-shadow: 0 0 0 8px rgba(251, 174, 66, 0.03); }
 }
 
-.card h2 {
-  margin: 0 0 clamp(14px, 2.6vh, 24px);
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.7rem, 5.4vw, 2.9rem);
-  line-height: 1.3;
-  color: var(--cream);
-}
-.title-star {
-  display: inline-block;
-  margin-inline-start: 6px;
-  color: var(--amber);
-  font-size: 0.7em;
-  vertical-align: 0.1em;
-  text-shadow: 0 0 22px rgba(251, 174, 66, 0.7);
-  animation: starSpin 9s linear infinite;
-}
-@keyframes starSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
+/* --- Staged, calm reveal --- */
 
-.card p {
-  margin: 0 0 clamp(12px, 2.2vh, 18px);
-  font-size: clamp(0.92rem, 2.35vw, 1.04rem);
-  font-weight: 400;
-  line-height: 1.95;
-  color: rgba(244, 243, 239, 0.84);
+@keyframes sceneRise {
+  from { opacity: 0; transform: translate3d(0, 20px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-.card p.lead {
-  font-size: clamp(1rem, 2.7vw, 1.14rem);
-  font-weight: 500;
-  line-height: 1.9;
-  color: var(--cream);
-}
-.card p strong { color: var(--amber-bright); font-weight: 700; }
+.stage.is-message .scene-kicker { animation: sceneRise 0.75s var(--ease-out) 0.12s both; }
+.stage.is-message .scene-name   { animation: sceneRise 0.85s var(--ease-out) 0.30s both; }
+.stage.is-message .scene-title  { animation: sceneRise 0.85s var(--ease-out) 0.50s both; }
+.stage.is-message .scene-copy .lead { animation: sceneRise 0.85s var(--ease-out) 0.72s both; }
+.stage.is-message .scene-copy > p:nth-of-type(2) { animation: sceneRise 0.85s var(--ease-out) 0.95s both; }
+.stage.is-message .scene-copy > p:nth-of-type(3) { animation: sceneRise 0.85s var(--ease-out) 1.18s both; }
+.stage.is-message .scene-sign { animation: sceneRise 0.85s var(--ease-out) 1.42s both; }
+.stage.is-message .card-foot  { animation: sceneRise 0.8s var(--ease-out) 1.6s both; }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 12px;
 }
 
@@ -782,25 +890,29 @@ img { max-width: 100%; }
   font-size: clamp(0.72rem, 1.9vw, 0.82rem) !important;
   color: rgba(244, 243, 239, 0.7) !important;
   line-height: 1.7 !important;
+  text-align: center;
 }
 
 /* ---------- Act 5: closing ---------- */
 
 .closing {
-  position: fixed;
-  inset-inline: 0;
-  bottom: 0;
-  z-index: 10;
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  flex: 0 0 auto;
+  overflow-anchor: none;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
-  padding: 13px 18px calc(13px + var(--safe-bottom));
+  gap: 8px;
+  width: min(960px, 100%);
+  margin: clamp(24px, 4vh, 44px) auto 0;
+  padding: 18px 18px 10px;
   opacity: 0;
   transform: translateY(18px);
   pointer-events: none;
   transition: opacity 1.1s var(--ease-soft), transform 1.1s var(--ease-out);
-  background: linear-gradient(to top, rgba(1, 16, 28, 0.95) 0%, rgba(1, 18, 31, 0.6) 58%, transparent 100%);
+  background: radial-gradient(70% 100% at 50% 100%, rgba(1, 26, 44, 0.55), transparent 78%);
 }
 .stage.is-closing .closing { opacity: 1; transform: translateY(0); }
 
@@ -1033,10 +1145,12 @@ img { max-width: 100%; }
   .reveal-kicker::after { margin-top: 8px; }
   .reveal-latin { display: none; }
   .reveal-hint { margin-top: 6px; font-size: 0.74rem; }
-  .card { max-height: calc(100svh - 172px); }
+  .card { min-height: 0; }
+  .scene-name { font-size: clamp(2.4rem, 11vh, 4rem); }
+  .scene-head { margin-bottom: 16px; }
   .card-foot { padding-top: 8px; padding-bottom: 14px; }
   .card-hint { display: none; }
-  .message { padding-bottom: calc(108px + var(--safe-bottom)); }
+  .message { padding-bottom: calc(14px + var(--safe-bottom)); }
   .closing { gap: 3px; padding-top: 8px; }
   .closing-greet { font-size: 0.8rem; }
   .closing-mark { width: 30px; height: 30px; border-radius: 8px; }
@@ -1059,10 +1173,13 @@ img { max-width: 100%; }
 
   .actions { flex-direction: column; align-items: stretch; }
   .btn { width: 100%; }
-  .card { border-radius: 22px; max-height: 66svh; }
-  .card-foot { padding-bottom: 16px; }
-  .card p { line-height: 1.85; }
-  .message { padding-bottom: calc(184px + var(--safe-bottom)); }
+  .card { min-height: 0; width: 100%; }
+  .scene-name { font-size: clamp(2.6rem, 12vw, 4rem); }
+  .scene-title { font-size: clamp(1.15rem, 4.4vw, 1.6rem); }
+  .scene-copy p { font-size: clamp(1rem, 3.6vw, 1.16rem); line-height: 1.95; }
+  .scene-copy p.lead { font-size: clamp(1.08rem, 3.9vw, 1.24rem); }
+  .card-foot { padding-top: 20px; }
+  .message { padding-bottom: calc(16px + var(--safe-bottom)); }
   .closing { gap: 5px; }
   .closing-greet { font-size: 0.88rem; }
   .closing-brand { gap: 8px; }

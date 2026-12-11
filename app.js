@@ -695,10 +695,18 @@
     announce("ظهر الاسم! رامي صفوت — كل سنة وأنت طيب.");
   }
 
+  /* Keep the full-screen scene starting at its top, regardless of focus/scroll anchoring. */
+  function pinMessageTop() {
+    messageEl.scrollTop = 0;
+    requestAnimationFrame(() => { messageEl.scrollTop = 0; });
+    setTimeout(() => { messageEl.scrollTop = 0; }, 120);
+    setTimeout(() => { messageEl.scrollTop = 0; }, 420);
+  }
+
   function showMessage() {
-    stage.classList.add("is-message", "is-closing");
+    stage.classList.add("is-message");
+    pinMessageTop();
     messageEl.setAttribute("aria-hidden", "false");
-    closingEl.setAttribute("aria-hidden", "false");
     document.body.classList.add("is-interactive");
     revealEl.setAttribute("aria-hidden", "true");
     announce("رسالة عيد الميلاد ظاهرة الآن. اضغط زر أضئ السماء أو المس أي مكان.");
@@ -707,6 +715,7 @@
   function showClosing() {
     stage.classList.add("is-closing");
     closingEl.setAttribute("aria-hidden", "false");
+    pinMessageTop();
   }
 
   function beginCharge() {
@@ -817,6 +826,7 @@
     ambient.reset();
     ambient.draw(true);
     fx.reset();
+    pinMessageTop();
 
     announce("تم عرض الرسالة مباشرةً لأن المؤثرات الحركية مخفّفة على جهازك.");
   }
@@ -827,6 +837,7 @@
 
     stage.classList.remove("is-charging", "is-shaking");
     stage.classList.add("is-lit", "is-revealed", "is-message", "is-closing");
+    clearLines();
 
     ambient.chargeTarget = 0;
     ambient.charge = 0;
@@ -842,7 +853,12 @@
       fx.spawnConfetti(c.x, c.y, 70, { up: true });
     }
 
-    messageCard.focus({ preventScroll: true });
+    pinMessageTop();
+    requestAnimationFrame(() => {
+      const title = document.getElementById("sceneName");
+      if (title) title.focus({ preventScroll: true });
+      messageEl.scrollTop = 0;
+    });
     announce("تم تخطي المقدمة. رسالة عيد الميلاد ظاهرة الآن.");
   }
 

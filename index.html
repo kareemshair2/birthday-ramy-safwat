@@ -7,9 +7,6 @@
   <meta name="description" content="مفاجأة عيد ميلاد من نوادي صناع الحياة بالجامعات المصرية لـ رامي صفوت — كل سنة وأنت طيب.">
   <title>كل سنة وأنت طيب يا رامي | نوادي صناع الحياة</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -86,36 +83,42 @@
     <!-- ===== Fireworks & confetti layer ===== -->
     <canvas class="canvas-fx" id="fx" aria-hidden="true"></canvas>
 
-    <!-- ===== Act 4 — the heartfelt message ===== -->
+    <!-- ===== Act 4 — the full-screen thank-you scene ===== -->
     <section class="message" id="message" aria-labelledby="messageTitle" aria-hidden="true">
       <article class="card" id="messageCard" tabindex="-1">
-        <span class="card-corner tl" aria-hidden="true"></span>
-        <span class="card-corner tr" aria-hidden="true"></span>
-        <span class="card-corner bl" aria-hidden="true"></span>
-        <span class="card-corner br" aria-hidden="true"></span>
+        <div class="scene-halo" aria-hidden="true"></div>
 
         <div class="card-scroll">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> من قلب نوادي صناع الحياة</p>
+          <header class="scene-head">
+            <p class="scene-kicker">كل سنة وأنت طيب</p>
+            <h2 class="scene-name" id="sceneName" tabindex="-1">رامي صفوت</h2>
+            <p class="scene-title" id="messageTitle">
+              كل سنه وحضرتك طيب يا <span class="honor-highlight">مهندس الفريلانس وعمود الAI</span>
+              <span class="title-star" aria-hidden="true">★</span>
+            </p>
+          </header>
 
-          <h2 id="messageTitle">
-            كل سنه وحضرتك طيب يا مهندس الفريلانس وعمود الAI
-            <span class="title-star" aria-hidden="true">★</span>
-          </h2>
+          <div class="scene-copy">
+            <p class="lead">
+              سنة جديدة من عمرك، وكلنا واثقين إنها هتكون سنة مليانة خطوات أكبر،
+              وأحلام قرّبت أكتر، وضحكة مش بتفارقك.
+            </p>
 
-          <p class="lead">
-            سنة جديدة من عمرك، وكلنا واثقين إنها هتكون سنة مليانة خطوات أكبر،
-            وأحلام قرّبت أكتر، وضحكة مش بتفارقك.
-          </p>
+            <p>
+              شكرًا لإنك الموجه ليا في مرحلة الفريلانس، واللي ساعدني أبدأ رحلتي، واللي فعلاً زوّد من مهاراتي في الشغل اللي أنا فيه — وده حصل على منصات فريلانس كتير. وبعيدًا عن دا، دعمني بشكل فردي في التحديات، وكان شخص مرن، سلس، هين، لين.
+            </p>
 
-          <p>
-            شكرًا لإنك الموجه ليا في مرحلة الفريلانس، واللي ساعدني أبدأ رحلتي، واللي فعلاً زوّد من مهاراتي في الشغل اللي أنا فيه — وده حصل على منصات فريلانس كتير. وبعيدًا عن دا، دعمني بشكل فردي في التحديات، وكان شخص مرن، سلس، هين، لين.
-          </p>
+            <p>
+              النهاردة من حقك تحتفل، ومن حقك تكون أسعد واحد.
+              ربنا يديك الصحة والعافية، ويجعلها سنة خير ونجاح وتوفيق.
+              <strong>عقبال مية سنة يا رب.</strong>
+            </p>
+          </div>
 
-          <p>
-            النهاردة من حقك تحتفل، ومن حقك تكون أسعد واحد.
-            ربنا يديك الصحة والعافية، ويجعلها سنة خير ونجاح وتوفيق.
-            <strong>عقبال مية سنة يا رب.</strong>
-          </p>
+          <div class="scene-sign">
+            <span class="scene-rule" aria-hidden="true"></span>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> من قلب نوادي صناع الحياة</p>
+          </div>
         </div>
 
         <div class="card-foot">
@@ -133,30 +136,30 @@
           <p class="card-hint">المس أي مكان في الصفحة... السماء منوّرة بيك.</p>
         </div>
       </article>
+
+      <!-- ===== Act 5 — the closing / signature ===== -->
+      <footer class="closing" id="closing" aria-hidden="true">
+        <p class="closing-greet">كل سنه وحضرتك طيب يا مهندس الفريلانس وعمود الAI</p>
+
+        <div class="closing-brand">
+          <span class="closing-mark">
+            <img src="assets/logo.png" alt="شعار نوادي صناع الحياة" width="72" height="72">
+          </span>
+          <span class="closing-brand-text">
+            <span class="closing-org">نوادي صناع الحياة بالجامعات المصرية</span>
+            <span class="closing-tag">حيث كل خطوة... بتصنع حياة.</span>
+          </span>
+        </div>
+
+        <div class="closing-credit">
+          <span class="credit-team">فريق ITUELM</span>
+          <span class="credit-sep" aria-hidden="true"></span>
+          <span class="credit-name">كريم شعير</span>
+          <span class="credit-role">المسؤول المركزي للجنة الـ IT</span>
+          <span class="credit-line">LifeMakersClub IT | ITUELM</span>
+        </div>
+      </footer>
     </section>
-
-    <!-- ===== Act 5 — the emotional closing ===== -->
-    <footer class="closing" id="closing" aria-hidden="true">
-      <p class="closing-greet">كل سنه وحضرتك طيب يا مهندس الفريلانس وعمود الAI</p>
-
-      <div class="closing-brand">
-        <span class="closing-mark">
-          <img src="assets/logo.png" alt="شعار نوادي صناع الحياة" width="72" height="72">
-        </span>
-        <span class="closing-brand-text">
-          <span class="closing-org">نوادي صناع الحياة بالجامعات المصرية</span>
-          <span class="closing-tag">حيث كل خطوة... بتصنع حياة.</span>
-        </span>
-      </div>
-
-      <div class="closing-credit">
-        <span class="credit-team">فريق ITUELM</span>
-        <span class="credit-sep" aria-hidden="true"></span>
-        <span class="credit-name">كريم شعير</span>
-        <span class="credit-role">المسؤول المركزي للجنة الـ IT</span>
-        <span class="credit-line">LifeMakersClub IT | ITUELM</span>
-      </div>
-    </footer>
 
     <div class="flash" id="flash" aria-hidden="true"></div>
     <div class="vignette" aria-hidden="true"></div>
